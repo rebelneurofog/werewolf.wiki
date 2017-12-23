@@ -29,89 +29,91 @@ If you prefer X-Window you may need tune up something for your personal needs.
 Here's the whole '~/.emacs' code commented out (so it will not work until uncommented).
 I suggest you to append it to your '~/.emacs' file and uncomment it as long as you start using it so you can memorize features step-by-step (don't forget to uncomment yourself, you won't be reminded too much here):
 
-`;; ;; Language/location stuff:`
-`;; (setq unibyte-display-via-language-environment nil) ;; We use utf-8 here`
-`;; (set-language-environment "UTF-8")`
-`;; (set-terminal-coding-system 'utf-8)`
-`;; (set-keyboard-coding-system 'utf-8)`
-`;; (set-default-font "9x15") ;; That's for X-Window version`
+```lisp
+;; ;; Language/location stuff:
+;; (setq unibyte-display-via-language-environment nil) ;; We use utf-8 here
+;; (set-language-environment "UTF-8")
+;; (set-terminal-coding-system 'utf-8)
+;; (set-keyboard-coding-system 'utf-8)
+;; (set-default-font "9x15") ;; That's for X-Window version
 
-`;; (setq calendar-latitude 56.133333)`
-`;; (setq calendar-longitude 47.25)`
-`;; (setq calendar-location-name "Cheboksary") ;; Hello from Cheboksary:))`
+;; (setq calendar-latitude 56.133333)
+;; (setq calendar-longitude 47.25)
+;; (setq calendar-location-name "Cheboksary") ;; Hello from Cheboksary:))
 
-`;; ;; Settings:`
-`;; (put 'upcase-region 'disabled nil)`
-`;; (column-number-mode 1) ;; More information than in default mode`
-`;; (setq inhibit-startup-message t) ;; No annoying startup message`
-`;; (global-font-lock-mode t) ;; Bring some color`
-`;; (if (fboundp 'menu-bar-mode) (menu-bar-mode -1)) ;; No more menu bar`
-`;; (require 'lua-mode) ;; Lua mode`
-`;; (add-hook 'c-mode-common-hook '(lambda () (c-set-style "stroustrup"))) ;; Preferable C identation mode`
+;; ;; Settings:
+;; (put 'upcase-region 'disabled nil)
+;; (column-number-mode 1) ;; More information than in default mode
+;; (setq inhibit-startup-message t) ;; No annoying startup message
+;; (global-font-lock-mode t) ;; Bring some color
+;; (if (fboundp 'menu-bar-mode) (menu-bar-mode -1)) ;; No more menu bar
+;; (require 'lua-mode) ;; Lua mode
+;; (add-hook 'c-mode-common-hook '(lambda () (c-set-style "stroustrup"))) ;; Preferable C identation mode
 
-`;; ;; Key bindings:`
-`;; (define-key global-map "\C-x\C-j" ;; Really useful mapping:`
-`;;   '(lambda ()`
-`;;      "Invoking 'bash' in terminal using current working directory"`
-`;;      (interactive)`
-`;;      (let* ((wd default-directory)`
-`;; 	    (buffer (get-buffer-create "*terminal*")))`
-`;;        (set-buffer buffer)`
-`;;        ;; If no process, or nuked process, crank up a new one and put buffer in`
-`;;        ;; term mode.  Otherwise, leave buffer and existing process alone.`
-`;;        (cond ((not (term-check-proc buffer))`
-`;; 	      (term-mode)      ; Install local vars, mode, keymap, ...`
-`;; 	      (setq default-directory (concat wd "/"))`
-`;;  	      (term-exec buffer "'bash'" "/bin/bash" nil nil)))`
-`;;        (term-mode)`
-`;;        (term-char-mode)`
-`;;        (switch-to-buffer buffer))))`
+;; ;; Key bindings:
+;; (define-key global-map "\C-x\C-j" ;; Really useful mapping:
+;;   '(lambda ()
+;;      "Invoking 'bash' in terminal using current working directory"
+;;      (interactive)
+;;      (let* ((wd default-directory)
+;; 	    (buffer (get-buffer-create "*terminal*")))
+;;        (set-buffer buffer)
+;;        ;; If no process, or nuked process, crank up a new one and put buffer in
+;;        ;; term mode.  Otherwise, leave buffer and existing process alone.
+;;        (cond ((not (term-check-proc buffer))
+;; 	      (term-mode)      ; Install local vars, mode, keymap, ...
+;; 	      (setq default-directory (concat wd "/"))
+;;  	      (term-exec buffer "'bash'" "/bin/bash" nil nil)))
+;;        (term-mode)
+;;        (term-char-mode)
+;;        (switch-to-buffer buffer))))
 
-`;; (define-key global-map "\C-x\C-m"`
-`;;   '(lambda ()`
-`;;      "Invoking 'make run' in terminal using current working directory"`
-`;;      (interactive)`
-`;;      (let* ((wd default-directory)`
-`;; 	    (buffer (get-buffer-create "*terminal*")))`
-`;;        (set-buffer buffer)`
-`;;        ;; If no process, or nuked process, crank up a new one and put buffer in`
-`;;        ;; term mode.  Otherwise, leave buffer and existing process alone.`
-`;;        (cond ((not (term-check-proc buffer))`
-`;; 	      (term-mode)      ; Install local vars, mode, keymap, ...`
-`;; 	      (setq default-directory (concat wd "/"))`
-`;; 	      (term-exec buffer "'make run'" "make" nil (make-list 1 "run"))))`
-`;;        (term-mode)`
-`;;        (term-char-mode)`
-`;;        (switch-to-buffer buffer))))`
+;; (define-key global-map "\C-x\C-m"
+;;   '(lambda ()
+;;      "Invoking 'make run' in terminal using current working directory"
+;;      (interactive)
+;;      (let* ((wd default-directory)
+;; 	    (buffer (get-buffer-create "*terminal*")))
+;;        (set-buffer buffer)
+;;        ;; If no process, or nuked process, crank up a new one and put buffer in
+;;        ;; term mode.  Otherwise, leave buffer and existing process alone.
+;;        (cond ((not (term-check-proc buffer))
+;; 	      (term-mode)      ; Install local vars, mode, keymap, ...
+;; 	      (setq default-directory (concat wd "/"))
+;; 	      (term-exec buffer "'make run'" "make" nil (make-list 1 "run"))))
+;;        (term-mode)
+;;        (term-char-mode)
+;;        (switch-to-buffer buffer))))
 
-`;; (define-key global-map "\C-x\C-i" 'werewolf) ;; Call The Werewolf itself`
-`;; (define-key global-map "\C-x\C-u"`
-`;;   '(lambda ()`
-`;;      "Kill current buffer and enter Werewolf"`
-`;;      (interactive) (kill-buffer (current-buffer)) (werewolf)))`
-`;; (define-key global-map "\C-x\C-l" 'goto-line)`
-`;; (define-key global-map "\C-x\C-r" 'replace-string)`
-`;; (define-key global-map "\C-x\C-p"`
-`;;   '(lambda ()`
-`;;      "Go to beggining of file"`
-`;;      (interactive) (goto-char (point-min))))`
-`;; (define-key global-map "\C-x\C-n"`
-`;;   '(lambda ()`
-`;;      "Go to end of file"`
-`;;      (interactive) (goto-char (point-max))))`
-`;; (define-key global-map "\C-x\C-d"`
-`;;   '(lambda ()`
-`;;      "Switch to other (next to current) buffer"`
-`;;      (interactive) (switch-to-buffer (other-buffer))))`
-`;; (define-key global-map "\C-x\C-o" 'other-window)`
-`;; (define-key global-map "\C-x\C-a" 'comment-region)`
-`;; (define-key global-map "\C-x\C-e" 'uncomment-region)`
-`;; (define-key global-map "\C-x\C-k"`
-`;;   '(lambda ()`
-`;;      "Kill current buffer"`
-`;;      (interactive) (kill-buffer (current-buffer))))`
-`;; (define-key global-map "\C-w" 'backward-kill-word) ;; Readjusting default binding of C-W`
-`;; (define-key global-map "\C-r" 'kill-region) ;; Killing region comes here`
+;; (define-key global-map "\C-x\C-i" 'werewolf) ;; Call The Werewolf itself
+;; (define-key global-map "\C-x\C-u"
+;;   '(lambda ()
+;;      "Kill current buffer and enter Werewolf"
+;;      (interactive) (kill-buffer (current-buffer)) (werewolf)))
+;; (define-key global-map "\C-x\C-l" 'goto-line)
+;; (define-key global-map "\C-x\C-r" 'replace-string)
+;; (define-key global-map "\C-x\C-p"
+;;   '(lambda ()
+;;      "Go to beggining of file"
+;;      (interactive) (goto-char (point-min))))
+;; (define-key global-map "\C-x\C-n"
+;;   '(lambda ()
+;;      "Go to end of file"
+;;      (interactive) (goto-char (point-max))))
+;; (define-key global-map "\C-x\C-d"
+;;   '(lambda ()
+;;      "Switch to other (next to current) buffer"
+;;      (interactive) (switch-to-buffer (other-buffer))))
+;; (define-key global-map "\C-x\C-o" 'other-window)
+;; (define-key global-map "\C-x\C-a" 'comment-region)
+;; (define-key global-map "\C-x\C-e" 'uncomment-region)
+;; (define-key global-map "\C-x\C-k"
+;;   '(lambda ()
+;;      "Kill current buffer"
+;;      (interactive) (kill-buffer (current-buffer))))
+;; (define-key global-map "\C-w" 'backward-kill-word) ;; Readjusting default binding of C-W
+;; (define-key global-map "\C-r" 'kill-region) ;; Killing region comes here
+```
 
 # Explanation
 
