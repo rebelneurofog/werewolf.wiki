@@ -29,7 +29,7 @@ If you prefer X-Window you may need tune up something for your personal needs.
 Here's the whole '~/.emacs' code commented out (so it will not work until uncommented).
 I suggest you to append it to your '~/.emacs' file and uncomment it as long as you start using it so you can memorize features step-by-step (don't forget to uncomment yourself, you won't be reminded too much here):
 
-```lisp
+```commonlisp
 ;; ;; Language/location stuff:
 ;; (setq unibyte-display-via-language-environment nil) ;; We use utf-8 here
 ;; (set-language-environment "UTF-8")
