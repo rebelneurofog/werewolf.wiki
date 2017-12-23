@@ -29,7 +29,7 @@ If you prefer X-Window you may need tune up something for your personal needs.
 Here's the whole '~/.emacs' code commented out (so it will not work until uncommented).
 I suggest you to append it to your '~/.emacs' file and uncomment it as long as you start using it so you can memorize features step-by-step (don't forget to uncomment yourself, you won't be reminded too much here):
 
-```commonlisp
+```lisp
 ;; ;; Language/location stuff:
 ;; (setq unibyte-display-via-language-environment nil) ;; We use utf-8 here
 ;; (set-language-environment "UTF-8")
@@ -119,27 +119,27 @@ I suggest you to append it to your '~/.emacs' file and uncomment it as long as y
 
  Some language/location stuff:
 
-`;; Language/location stuff:`
-`(setq unibyte-display-via-language-environment nil) ;; We use utf-8 here`
-`(set-language-environment "UTF-8")`
-`(set-terminal-coding-system 'utf-8)`
-`(set-keyboard-coding-system 'utf-8)`
-`(set-default-font "9x15") ;; That's for X-Window version`
-
-`(setq calendar-latitude 56.133333)`
-`(setq calendar-longitude 47.25)`
-`(setq calendar-location-name "Cheboksary") ;; Hello from Cheboksary:))`
+```lisp
+;; Language/location stuff:
+(setq unibyte-display-via-language-environment nil) ;; We use utf-8 here
+(set-language-environment "UTF-8")
+(set-terminal-coding-system 'utf-8)
+(set-keyboard-coding-system 'utf-8)
+(set-default-font "9x15") ;; That's for X-Window version
+```
 
 Settings adjustments:
 
-`;; Settings:`
-`(put 'upcase-region 'disabled nil)`
-`(column-number-mode 1) ;; More information than in default mode`
-`(setq inhibit-startup-message t) ;; No annoying startup message`
-`(global-font-lock-mode t) ;; Bring some color`
-`(if (fboundp 'menu-bar-mode) (menu-bar-mode -1)) ;; No more menu bar`
-`(require 'lua-mode) ;; Lua mode`
-`(add-hook 'c-mode-common-hook '(lambda () (c-set-style "stroustrup"))) ;; Preferable C identation mode`
+```lisp
+;; Settings:
+(put 'upcase-region 'disabled nil)
+(column-number-mode 1) ;; More information than in default mode
+(setq inhibit-startup-message t) ;; No annoying startup message
+(global-font-lock-mode t) ;; Bring some color
+(if (fboundp 'menu-bar-mode) (menu-bar-mode -1)) ;; No more menu bar
+(require 'lua-mode) ;; Lua mode
+(add-hook 'c-mode-common-hook '(lambda () (c-set-style "stroustrup"))) ;; Preferable C identation mode
+```
 
 Key bindings (the essence of the magic).
 Most of them are self-explained:
